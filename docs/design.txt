@@ -1,0 +1,73 @@
+DESIGN NOTES
+
+1. Design before code
+
+One deployed contract represents one taxi journey.
+
+The fare is fixed when the contract is deployed; the contract holds the passenger's deposit;payment is released after passenger confirmation.
+
+States:
+0 = Available
+1 = Booked
+2 = Accepted
+3 = Completed
+4 = Cancelled
+
+Completed and Cancelled are final states.
+
+2. Identify users and use cases
+
+Deployer: Creates the contract and sets the driver and fare.
+
+Passenger: Books the journey, deposits the fare, confirms completion, or cancels before driver acceptance.
+
+Driver: Accepts the booking and receives payment.
+
+Other accounts: Can read public information but cannot manage the journey.
+
+3. Data, roles, rules and transactions
+
+Data:
+- Driver address
+- Passenger address
+- Fare in wei
+- Journey state
+
+Rules:
+- Driver address must not be zero.
+- Fare must be greater than zero.
+- Driver cannot book their own journey.
+- Booking requires the exact fare.
+- Only the assigned driver can accept.
+- Only the passenger can confirm completion.
+- Payment cannot be released twice.
+- Only the passenger can cancel, before acceptance.
+
+Transactions:
+- bookJourney
+- acceptJourney
+- completeJourney
+- cancelBooking
+
+
+4. Contract diagram
+
+Create your own diagram showing:
+- Contract data
+- Functions
+- Participants
+- Access permissions
+- State transitions
+
+
+LIMITATIONS TO EVALUATE
+
+The contract cannot independently verify that a real journey ended.
+
+After driver acceptance, this example has no cancellation, timeout or dispute procedure. Funds can remain locked if the passenger never confirms completion.
+
+No names, phone numbers or journey locations are stored.
+
+Blockchain addresses and transactions are still public.
+
+The prototype does not verify taxi licences or demonstrate full regulatory compliance.
