@@ -1,0 +1,53 @@
+Connected to Ganache
+Chain ID: 1337
+Passenger: 0x62489aAf752E78a125bed405b43f0fb59041cdFc
+Driver: 0xE7F8df55bE4310B88BC1eD7A2EcF5Bf2507037a8
+Third account: 0xeBe3c72A910eFD21ddB4C5556ad237ddbCfFEA28
+
+TEST GROUP: INVALID SETUP
+PASS: Rejected - Invalid driver
+PASS: Rejected - Invalid fare
+
+TEST GROUP: COMPLETED JOURNEY
+PASS: Transaction succeeded
+Contract: 0x783045f2162e3Adfe7D3EA35C61705539Ea3f1d0
+PASS: Initial state is Available
+PASS: Assigned driver is correct
+PASS: Stored fare is correct
+PASS: Rejected - Journey not booked
+PASS: Rejected - Driver cannot book
+PASS: Rejected - Send exact fare
+PASS: Rejected - Send exact fare
+PASS: Transaction succeeded
+PASS: State is Booked
+PASS: Passenger is recorded
+PASS: Contract holds the deposit
+PASS: Rejected - Journey unavailable
+PASS: Rejected - Only driver
+PASS: Rejected - Journey not accepted
+PASS: Rejected - Only passenger
+PASS: Transaction succeeded
+PASS: State is Accepted
+PASS: Rejected - Journey not booked
+PASS: Rejected - Cannot cancel
+PASS: Rejected - Only passenger
+PASS: Transaction succeeded
+PASS: Driver received the fare
+PASS: State is Completed
+PASS: Contract balance is zero
+PASS: Rejected - Journey not accepted
+PASS: Rejected - Journey unavailable
+
+TEST GROUP: CANCELLED JOURNEY
+PASS: Transaction succeeded
+Contract: 0x718F4D638c2aF1b045520B1974ef32440728985a
+PASS: Transaction succeeded
+PASS: Transaction succeeded
+PASS: Passenger received refund minus transaction gas
+PASS: State is Cancelled
+PASS: Contract is empty after refund
+PASS: Rejected - Cannot cancel
+PASS: Rejected - Journey not booked
+PASS: Rejected - Journey unavailable
+
+All implemented checks passed.
